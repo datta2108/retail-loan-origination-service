@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Loan Portal</title>
+
+    <link rel="stylesheet" href="customer.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- FAKE LOGIN -->
+    <section id="loginScreen" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="logo">R</div>
+
+            <h1>Customer Loan Portal</h1>
+
+            <p>
+                View your profile and loan application status.
+            </p>
+
+            <label>
+                Customer ID
+                <input
+                    type="number"
+                    id="loginCustomerId"
+                    placeholder="Example: 1"
+                >
+            </label>
+
+            <label>
+                Name
+                <input
+                    type="text"
+                    id="loginName"
+                    placeholder="Example: Arjun Kumar"
+                >
+            </label>
+
+            <button onclick="fakeLogin()">
+                Login
+            </button>
+
+            <div id="loginMessage" class="message"></div>
+
+            <div class="demo-note">
+                Demo login only. No real authentication is used.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER PORTAL -->
+    <section id="portalScreen" class="portal hidden">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">R</div>
+
+                <div>
+                    <strong>Retail Loans</strong>
+                    <span>Customer Portal</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#profile">My Profile</a>
+                <a href="#applications">My Applications</a>
+            </nav>
+
+            <button
+                onclick="logout()"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1 id="welcomeName">
+                        Welcome
+                    </h1>
+
+                    <p>
+                        Manage and track your loan applications.
+                    </p>
+                </div>
+
+                <div class="status-box">
+                    <span></span>
+                    Customer Portal
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+            <section id="overview">
+
+                <h2>Overview</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Applications</p>
+                        <strong id="totalApplications">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <strong id="pendingApplications">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Approved</p>
+                        <strong id="approvedApplications">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Requested</p>
+                        <strong id="totalRequested">RM 0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+            <section id="profile" class="panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>My Profile</h2>
+                        <p>Customer information</p>
+                    </div>
+
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <span>Customer ID</span>
+                        <strong id="profileId">-</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Full Name</span>
+                        <strong id="profileName">-</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Email</span>
+                        <strong id="profileEmail">-</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Phone Number</span>
+                        <strong id="profilePhone">-</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Monthly Income</span>
+                        <strong id="profileIncome">-</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Credit Score</span>
+                        <strong id="profileCreditScore">-</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- APPLICATIONS -->
+            <section id="applications" class="panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>My Loan Applications</h2>
+                        <p>
+                            View assessment and application status
+                        </p>
+                    </div>
+
+                    <button
+                        onclick="refreshCustomerData()"
+                        class="refresh-button"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Loan Type</th>
+                            <th>Amount</th>
+                            <th>Term</th>
+                            <th>Monthly Payment</th>
+                            <th>DSR</th>
+                            <th>Risk</th>
+                            <th>Recommendation</th>
+                            <th>Status</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="loanTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div
+                    id="noApplications"
+                    class="empty-state hidden"
+                >
+                    No loan applications found.
+                </div>
+
+            </section>
+
+        </main>
+
+    </section>
+
+</div>
+
+<script src="customer.js"></script>
+
+</body>
+
+</html>

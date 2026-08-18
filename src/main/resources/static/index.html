@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retail Loan Origination Dashboard</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+
+            <div>
+                <h2>Retail Loans</h2>
+                <span>Origination System</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-item active">
+                Dashboard
+            </a>
+
+            <a href="#customers" class="nav-item">
+                Customers
+            </a>
+
+            <a href="#loans" class="nav-item">
+                Loan Applications
+            </a>
+
+            <a href="#reports" class="nav-item">
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Java 21 · Spring Boot · Oracle
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Retail Loan Dashboard</h1>
+                <p>Loan origination and eligibility management</p>
+            </div>
+
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <h2>Overview</h2>
+                <button onclick="refreshDashboard()" class="secondary-button">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Customers</span>
+                    <strong id="totalCustomers">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Loan Applications</span>
+                    <strong id="totalLoans">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <strong id="pendingLoans">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Approved</span>
+                    <strong id="approvedLoans">0</strong>
+                </div>
+
+                <div class="stat-card wide">
+                    <span>Total Loan Value</span>
+                    <strong id="totalLoanValue">RM 0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customers</h2>
+                    <p>Create and manage banking customers</p>
+                </div>
+            </div>
+
+
+            <div class="two-column">
+
+                <!-- CUSTOMER FORM -->
+                <div class="form-card">
+
+                    <h3>Create Customer</h3>
+
+                    <form id="customerForm">
+
+                        <label>
+                            Full Name
+                            <input
+                                    type="text"
+                                    id="fullName"
+                                    required
+                                    placeholder="e.g. Arjun Kumar"
+                            >
+                        </label>
+
+                        <label>
+                            Email
+                            <input
+                                    type="email"
+                                    id="email"
+                                    required
+                                    placeholder="customer@example.com"
+                            >
+                        </label>
+
+                        <label>
+                            Phone Number
+                            <input
+                                    type="text"
+                                    id="phoneNumber"
+                                    required
+                                    placeholder="0123456789"
+                            >
+                        </label>
+
+                        <label>
+                            Monthly Income (RM)
+                            <input
+                                    type="number"
+                                    id="monthlyIncome"
+                                    required
+                                    min="1"
+                                    placeholder="5000"
+                            >
+                        </label>
+
+                        <label>
+                            Credit Score
+                            <input
+                                    type="number"
+                                    id="creditScore"
+                                    required
+                                    min="300"
+                                    max="850"
+                                    placeholder="720"
+                            >
+                        </label>
+
+                        <button type="submit" class="primary-button">
+                            Create Customer
+                        </button>
+
+                    </form>
+
+                    <div id="customerMessage" class="message"></div>
+
+                </div>
+
+
+                <!-- CUSTOMER LIST -->
+                <div class="table-card">
+
+                    <div class="table-header">
+                        <h3>Customer List</h3>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Income</th>
+                                <th>Credit Score</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="customerTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOANS -->
+        <section id="loans" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Loan Applications</h2>
+                    <p>Create and review retail loan applications</p>
+                </div>
+
+            </div>
+
+
+            <div class="two-column">
+
+                <!-- LOAN FORM -->
+                <div class="form-card">
+
+                    <h3>New Loan Application</h3>
+
+                    <form id="loanForm">
+
+                        <label>
+                            Customer
+                            <select id="customerId" required>
+                                <option value="">Select customer</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Loan Type
+
+                            <select id="loanType" required>
+
+                                <option value="">Select loan type</option>
+
+                                <option value="PERSONAL">
+                                    Personal Loan
+                                </option>
+
+                                <option value="HOME">
+                                    Home Loan
+                                </option>
+
+                                <option value="VEHICLE">
+                                    Vehicle Loan
+                                </option>
+
+                            </select>
+
+                        </label>
+
+                        <label>
+                            Loan Amount (RM)
+
+                            <input
+                                    type="number"
+                                    id="loanAmount"
+                                    required
+                                    min="1"
+                                    placeholder="30000"
+                            >
+
+                        </label>
+
+                        <label>
+                            Loan Term (Months)
+
+                            <input
+                                    type="number"
+                                    id="loanTermMonths"
+                                    required
+                                    min="1"
+                                    placeholder="60"
+                            >
+
+                        </label>
+
+                        <label>
+                            Existing Monthly Commitments (RM)
+
+                            <input
+                                    type="number"
+                                    id="monthlyCommitments"
+                                    required
+                                    min="0"
+                                    placeholder="700"
+                            >
+
+                        </label>
+
+                        <button type="submit" class="primary-button">
+                            Submit Application
+                        </button>
+
+                    </form>
+
+                    <div id="loanMessage" class="message"></div>
+
+                </div>
+
+
+                <!-- LOAN LIST -->
+                <div class="table-card">
+
+                    <div class="table-header">
+                        <h3>Applications</h3>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>DSR</th>
+                                <th>Risk</th>
+                                <th>Recommendation</th>
+                                <th>Status</th>
+                            </tr>
+
+                            </thead>
+
+                            <tbody id="loanTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Loan Portfolio Report</h2>
+                    <p>Direct Oracle SQL reporting through JdbcTemplate</p>
+                </div>
+
+                <button
+                        onclick="loadReports()"
+                        class="secondary-button"
+                >
+                    Refresh Report
+                </button>
+
+            </div>
+
+
+            <div class="table-card">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Applications</th>
+                            <th>Total Requested</th>
+                            <th>Average Loan</th>
+                            <th>Largest Loan</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="reportTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
